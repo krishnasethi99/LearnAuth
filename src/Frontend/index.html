@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnAuth</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            LearnAuth
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">How it Works</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <h1>LearnAuth</h1>
+
+    <p>
+        Analyze educational YouTube videos, detect sponsor content,
+        generate concise summaries and discover better learning resources.
+    </p>
+
+</section>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="container">
+
+    <!-- LEFT SIDE -->
+
+    <section class="left-panel">
+
+        <div class="card">
+
+            <h2>Analyze a YouTube Video</h2>
+
+            <label>Paste YouTube URL</label>
+
+            <input
+            type="text"
+            id="videoURL"
+            placeholder="https://www.youtube.com/watch?v=...">
+
+            <div class="button-row">
+
+                <button id="analyseBtn">
+                    Analyse Video
+                </button>
+
+
+            </div>
+
+        </div>
+
+        <!-- Analysis Result -->
+
+        <div class="card analysis-card">
+
+            <h2>Analysis Details</h2>
+
+            <!-- Hidden until backend returns data -->
+
+            <div id="analysisResult">
+
+                <div class="score-section">
+
+                    <h3>Learning Index</h3>
+
+                    <div class="progress-bar">
+
+                        <div
+                        class="progress-fill"
+                        id="progressFill">
+                        </div>
+
+                    </div>
+
+                    <div class="score-row">
+
+                        <div>
+
+                            <small>Classification</small>
+
+                            <h3 id="classification">
+                                --
+                            </h3>
+
+                        </div>
+
+                        <div>
+
+                            <small>Score</small>
+
+                            <h3 id="score">
+                                -- / 100
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="summary">
+
+                    <h3>Summary</h3>
+
+                    <p id="summaryText">
+
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+
+    <aside class="right-panel">
+
+        <div class="card">
+
+            <h2>Search Recommended Videos</h2>
+
+            <label>Topic</label>
+
+            <input
+            type="text"
+            id="topicInput"
+            placeholder="Machine Learning">
+
+            <button id="searchBtn">
+
+                Search
+
+            </button>
+
+        </div>
+
+        <!-- Recommendations -->
+
+        <div class="card">
+
+            <h2>Recommended Videos</h2>
+
+            <div id="recommendationList">
+
+                <!-- Backend will populate -->
+
+                <!-- Example Card -->
+
+                <div class="video-card">
+
+                    <div>
+
+                        <h4>
+                           
+                        </h4>
+
+                        <p></p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+                <div class="video-card">
+
+                    <div>
+
+                        <h4>
+                            
+                        </h4>
+
+                        <p></p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</main>
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal" id="videoModal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2 id="modalTitle">
+            Video Title
+        </h2>
+
+        <p>
+
+            <strong>Channel:</strong>
+
+            <span id="modalChannel">
+
+                Channel Name
+
+            </span>
+
+        </p>
+
+        <p>
+
+            <strong>Video Link:</strong>
+
+            <a
+            href="#"
+            target="_blank"
+            id="modalLink">
+
+                Open Video
+
+            </a>
+
+        </p>
+
+        <hr>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <h4>Clarity</h4>
+                <span id="clarityScore">0</span>
+            </div>
+
+            <div class="metric">
+                <h4>Depth</h4>
+                <span id="depthScore">0</span>
+            </div>
+
+            <div class="metric">
+                <h4>Engagement</h4>
+                <span id="engagementScore">0</span>
+            </div>
+
+            <div class="metric">
+                <h4>Promotion</h4>
+                <span id="promotionScore">0</span>
+            </div>
+
+        </div>
+
+        <div class="summary">
+
+            <h3>Summary</h3>
+
+            <p id="modalSummary">
+
+                Backend summary goes here...
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+
+        © 2026 LearnAuth • Helping you learn smarter.
+
+    </p>
+
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
